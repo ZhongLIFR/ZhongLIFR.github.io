@@ -13,11 +13,10 @@ test('accepted papers are selectable before a PDF or Scholar record is available
   for (const p of accepted) {
     assert.ok(isPublicPaper(p));
     if (p.ranks.includes('CCF A')) assert.ok(isSelectedPaper(p));
-    assert.equal(statusLabel(p), 'Accepted');
+    assert.equal(statusLabel(p), '');
     const bib = citationFor(p);
     assert.ok(bib.includes(p.venue));
-    assert.match(bib, /note = \{Accepted\}/);
-    assert.doesNotMatch(bib, /[#*]|undefined|Under review/);
+    assert.doesNotMatch(bib, /[#*]|undefined|Under review|Accepted/);
     if (!p.url) {
       assert.doesNotMatch(bib, /url =/);
       assert.ok(!resourceLinksFor(p).some(link => link.label === 'Paper'));

@@ -201,14 +201,13 @@ def merge_metrics(papers, profile, config, now):
 
 def html_citation_snapshot(html, stats):
     """Keep the dated fallback accurate even when JavaScript is unavailable."""
-    if not all(is_count(stats.get(key)) for key in ('totalCitations', 'hIndex', 'i10Index')):
+    if not is_count(stats.get('totalCitations')):
         raise SyncError('Missing or invalid HTML citation metrics.')
     snapshot = date.fromisoformat(stats['snapshot'])
     month = ('January February March April May June July August September October November December'.split())[snapshot.month - 1]
     stamp = f'{snapshot.day} {month} {snapshot.year}' if stats.get('lastSuccessfulSync') else f'{month} {snapshot.year}'
     values = {
         'scholar-citation-total': f"{stats['totalCitations']:,}{'+' if stats.get('isLowerBound') else ''} Google Scholar citations",
-        'scholar-indices': f"h-index {stats['hIndex']} · i10-index {stats['i10Index']}",
         'scholar-citation-date': f'(as of {stamp})',
     }
     for element_id, value in values.items():

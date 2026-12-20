@@ -4,7 +4,7 @@ export const isPreprint = paper => paper.status === 'review' || paper.status ===
 
 export function statusLabel(paper) {
   if (paper.status === 'review') return paper.majorRevision ? 'Major revision' : 'Under review';
-  return paper.status === 'published' && paper.forthcoming ? 'Accepted' : '';
+  return '';
 }
 
 export function isPublicPaper(paper) {

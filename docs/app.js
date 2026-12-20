@@ -1,4 +1,4 @@
-import { isPreprint, statusLabel, isPublicPaper, isSelectedPaper, publicPaper, presentationFor, citationFor, resourceLinksFor } from './publication-metadata.js?v=20261218';
+import { isPreprint, statusLabel, isPublicPaper, isSelectedPaper, publicPaper, presentationFor, citationFor, resourceLinksFor } from './publication-metadata.js?v=20261220';
 import { researchAreas, topicGroup, matchesResearchFilter, researchFilterGroups } from './research-taxonomy.js?v=20261218';
 const $ = (selector) => document.querySelector(selector);
 const escape = (value) => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -14,7 +14,7 @@ from sync_scholar import SyncError, fetch_profile, html_citation_snapshot, merge
 AUTHOR = 'm5u8VlIAAAAJ'
 NOW = datetime(2026, 10, 9, tzinfo=timezone.utc)
 CONFIG = {'author_id': AUTHOR, 'author_name': 'Zhong Li', 'minimum_matches': 1}
-HOMEPAGE = '<p>Biography <a id="scholar-citation-total" href="https://scholar.google.com/">620+ Google Scholar citations</a> <span id="scholar-indices">h-index 10 · i10-index 11</span> <span id="scholar-citation-date" data-snapshot="2026-10-01">(as of October 2026)</span>.</p>'
+HOMEPAGE = '<p>Biography <a id="scholar-citation-total" href="https://scholar.google.com/">620+ Google Scholar citations</a> <span id="scholar-citation-date" data-snapshot="2026-10-01">(as of October 2026)</span>.</p>'
 
 
 def article(title='A Model', count=51, suffix='abc'):
@@ -121,7 +121,9 @@ class CitationSyncTests(unittest.TestCase):
             self.assertEqual(json.loads(stats.read_text())['totalCitations'], 900)
             self.assertEqual(json.loads(pub.read_text())[0]['citations']['snapshot'], '2026-10-09')
             self.assertIn('900 Google Scholar citations', homepage.read_text())
-            self.assertIn('h-index 12 · i10-index 13', homepage.read_text())
+            metrics = json.loads(stats.read_text())
+            self.assertEqual((metrics['hIndex'], metrics['i10Index']), (12, 13))
+            self.assertNotIn('h-index', homepage.read_text())
             self.assertIn('data-snapshot="2026-10-09"', homepage.read_text())
             self.assertIn('(as of 9 October 2026)', homepage.read_text())
 
