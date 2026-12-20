@@ -1,5 +1,5 @@
-import { isPreprint, isPublicPaper, isSelectedPaper, publicPaper, presentationFor, citationFor, resourceLinksFor } from './publication-metadata.js?v=20261126';
-import { researchAreas, topicGroup, matchesResearchFilter, researchFilterGroups } from './research-taxonomy.js?v=20261013';
+import { isPreprint, statusLabel, isPublicPaper, isSelectedPaper, publicPaper, presentationFor, citationFor, resourceLinksFor } from './publication-metadata.js?v=20261218';
+import { researchAreas, topicGroup, matchesResearchFilter, researchFilterGroups } from './research-taxonomy.js?v=20261218';
 const $ = (selector) => document.querySelector(selector);
 const escape = (value) => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const root = document.documentElement;
@@ -30,7 +30,7 @@ function matchesStatus(paper, status) {
 }
 function render(){
  const q=state.query.trim().toLowerCase();
- const filtered=papers.filter(p=>(state.collection==='all'||isSelectedPaper(p))&&matchesResearchFilter(p,state.topic)&&matchesStatus(p,state.status)&&(!q||[p.title,p.authors,p.venue,p.year,presentationFor(p),researchAreas.find(area=>area.id===p.researchArea)?.fullLabel,...p.topics.map(topicGroup),...p.topics].join(' ').toLowerCase().includes(q)));
+ const filtered=papers.filter(p=>(state.collection==='all'||isSelectedPaper(p))&&matchesResearchFilter(p,state.topic)&&matchesStatus(p,state.status)&&(!q||[p.title,p.authors,p.venue,p.year,p.summary || '',statusLabel(p),presentationFor(p),researchAreas.find(area=>area.id===p.researchArea)?.fullLabel,...p.topics.map(topicGroup),...p.topics].join(' ').toLowerCase().includes(q)));
  document.querySelectorAll('[data-collection]').forEach(b=>{const active=b.dataset.collection===state.collection;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',active);b.querySelector('span').textContent=b.dataset.collection==='all'?papers.length:papers.filter(isSelectedPaper).length});
  $('#show-all-papers').innerHTML=`View all ${papers.length} papers <span>↓</span>`;
  $('#topic-filter').value=state.topic;
@@ -41,8 +41,9 @@ function render(){
   const heading=isPreprint(p)?'Preprints':p.year || 'Publications';
   let year='';if(heading!==currentYear){currentYear=heading;year=`<h3 class="paper-year">${heading}</h3>`;}
   const presentation=presentationFor(p);
+  const label=statusLabel(p);
   const recognition=p.status==='published'&&/highly cited/i.test(p.note)?'Highly cited':'';
-  const venueLabels=`<span class="venue-badge">${escape(p.venue)}</span>${presentation?`<span class="presentation-badge" data-presentation="${presentation}">${presentation}</span>`:''}${compactMetadata(p)}${recognition?`<span class="award-badge">${recognition}</span>`:''}${p.status==='review'?'<span class="review-badge">Under review</span>':''}`;
+  const venueLabels=`<span class="venue-badge">${escape(p.venue)}</span>${presentation?`<span class="presentation-badge" data-presentation="${presentation}">${presentation}</span>`:''}${compactMetadata(p)}${recognition?`<span class="award-badge">${recognition}</span>`:''}${label?`<span class="review-badge">${escape(label)}</span>`:''}`;
   const buttons=[p.summary?`<button data-summary="${p.id}" aria-expanded="false" aria-controls="summary-${p.id}">Summary <span>+</span></button>`:'',...resourceLinksFor(p).map(({label,url})=>`<a href="${escape(url)}" target="_blank" rel="noopener">${escape(label)} ↗</a>`),`<button data-cite="${p.id}">BibTeX</button>`].join('');
   return year+`<article class="paper" data-id="${p.id}" data-status="${p.status}" data-area="${escape(p.researchArea)}"><div class="paper-venue">${venueLabels}</div><div class="paper-content"><h3>${p.url?`<a href="${escape(p.url)}" target="_blank" rel="noopener">${escape(p.title)}</a>`:escape(p.title)}</h3><p class="paper-authors">${formatAuthors(p.authors)}</p>${p.outlet?`<p class="paper-outlet">${escape(p.outlet)}</p>`:''}<div class="paper-topics">${p.topics.map(t=>`<button class="topic-tag" data-topic="${escape(t)}" aria-label="Filter by ${escape(topicGroup(t))}">${escape(t)}</button>`).join('')}</div><div class="paper-links">${buttons}</div>${p.summary?`<div class="paper-summary" id="summary-${p.id}" hidden><p>${escape(p.summary)}</p><a href="${escape(p.summarySource || p.url)}" target="_blank" rel="noopener">Read the original abstract ↗</a></div>`:''}</div></article>`;
  }).join('')||'<div class="empty-results"><p>No papers match these filters.</p><button id="reset-filters">Reset filters</button></div>';

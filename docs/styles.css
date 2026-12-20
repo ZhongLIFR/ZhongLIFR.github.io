@@ -121,6 +121,9 @@ h1 span { font-size: 21px; font-weight: 400; margin-left: 6px; }
 .intro-heading { padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
 .bio p { font-size: 15px; line-height: 1.65; margin-bottom: 15px; text-wrap: pretty; }
 .bio a { text-decoration: underline; text-underline-offset: 2px; }
+.bio .scholar-summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; font-variant-numeric: tabular-nums; }
+#scholar-indices { white-space: nowrap; }
+#scholar-citation-date { font-size: 13px; color: var(--muted); }
 .research-interests h3 { font-size: 17px; margin-bottom: 9px; }
 [data-area="ai4or"] { --topic-color: var(--topic-ai4or); }
 [data-area="data-mining"] { --topic-color: var(--topic-data-mining); }
@@ -227,6 +230,9 @@ button.topic-tag:hover { text-decoration: underline; text-underline-offset: 2px;
 .student-groups h4 { font-size: 14px; margin: 0 0 4px; }
 .student-list { list-style: none; padding: 0; margin: 0 0 14px; }
 .student-list:last-child { margin-bottom: 0; }
+.student-affiliations { font-size: 14px; }
+.student-affiliations li { padding: 3px 0; }
+.student-affiliations span { display: inline-block; min-width: 182px; color: var(--muted); }
 .student-record summary { cursor: pointer; padding: 4px 0; font-size: 14px; }
 .student-record summary::marker { color: var(--muted); font-size: 11px; }
 .student-info { margin: 3px 0 12px 15px; padding-left: 12px; border-left: 1px solid var(--line); }
@@ -315,7 +321,8 @@ dialog pre { font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-
   .institution-mark { width: 58px; height: 68px; }
   .service-row { grid-template-columns: 68px minmax(0,1fr); gap: 10px; }
   .service-row h3, .service-row p { font-size: 13px; }
-  .student-groups h4, .student-record summary { font-size: 13px; }
+  .student-groups h4, .student-record summary, .student-affiliations { font-size: 13px; }
+  .student-affiliations span { display: block; min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

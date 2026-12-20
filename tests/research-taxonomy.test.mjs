@@ -18,7 +18,7 @@ test('every public paper has one research area and supported, nonduplicated tags
 
 test('area filters partition papers; LLM/MLLM combines both models without rewriting paper tags', () => {
   const ai4or = papers.filter(p => matchesResearchFilter(p, 'area:ai4or'));
-  assert.deepEqual(ai4or.map(p => p.id).sort(), ['p1', 'p2', 'p22', 'p23', 'p3', 'p5', 'p6']);
+  assert.deepEqual(ai4or.map(p => p.id).sort(), ['p1', 'p2', 'p22', 'p25', 'p26', 'p3', 'p5', 'p6']);
   assert.equal(papers.filter(p => matchesResearchFilter(p, 'area:data-mining')).length, papers.length - ai4or.length);
   const original = JSON.stringify(papers);
   const modelPapers = papers.filter(p => p.topics.some(topic => ['LLM', 'MLLM'].includes(topic)));
@@ -45,7 +45,7 @@ test('every tag is selectable exactly once, and options have results in their st
 });
 
 test('a topic used in both areas is grouped once and filters across both areas', () => {
-  const crossArea = [...papers, {id: 'fixture', researchArea: 'ai4or', topics: ['LLM', 'Robustness']}];
+  const crossArea = papers;
   const groups = researchFilterGroups(crossArea);
   assert.deepEqual(groups.find(g => g.label === 'Shared topics').options, [{value: 'Robustness', label: 'Robustness'}]);
   assert.deepEqual(new Set(crossArea.filter(p => matchesResearchFilter(p, 'Robustness')).map(p => p.researchArea)), new Set(['ai4or', 'data-mining']));

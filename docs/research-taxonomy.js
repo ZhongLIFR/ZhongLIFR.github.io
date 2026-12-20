@@ -1,5 +1,5 @@
 // Research Interests and publication filters share the taxonomy agreed in the
-// latest English CV (13 October 2026). Paper tags describe that paper's work;
+// English CV (18 December 2026). Paper tags describe that paper's work;
 // broader research interests do not automatically become publication claims.
 export const researchAreas = [
   {

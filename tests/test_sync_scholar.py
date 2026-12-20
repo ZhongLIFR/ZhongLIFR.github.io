@@ -14,21 +14,22 @@ from sync_scholar import SyncError, fetch_profile, html_citation_snapshot, merge
 AUTHOR = 'm5u8VlIAAAAJ'
 NOW = datetime(2026, 10, 9, tzinfo=timezone.utc)
 CONFIG = {'author_id': AUTHOR, 'author_name': 'Zhong Li', 'minimum_matches': 1}
-HOMEPAGE = '<p>Biography <a id="scholar-citation-total" href="https://scholar.google.com/">620+ Google Scholar citations</a> <span id="scholar-citation-date">(as of October 2026)</span>.</p>'
+HOMEPAGE = '<p>Biography <a id="scholar-citation-total" href="https://scholar.google.com/">620+ Google Scholar citations</a> <span id="scholar-indices">h-index 10 · i10-index 11</span> <span id="scholar-citation-date" data-snapshot="2026-10-01">(as of October 2026)</span>.</p>'
 
 
 def article(title='A Model', count=51, suffix='abc'):
     return {'title': title, 'citation_id': AUTHOR + ':' + suffix, 'count': count}
 
 
-def profile():
-    return {'total': 900, 'articles': [article()]}
+def profile(*articles):
+    return {'total': 900, 'hIndex': 12, 'i10Index': 13, 'articles': list(articles) or [article()]}
 
 
 def html(count='51', name='Zhong Li', author_id=AUTHOR):
     return f'''<html><div id="gsc_prf_in">{name}</div>
     <table id="gsc_rsb_st"><tr><td class="gsc_rsb_sc1"><a>Citations</a></td><td class="gsc_rsb_std">1,234</td><td class="gsc_rsb_std">999</td></tr>
-    <tr><td class="gsc_rsb_sc1">h-index</td><td class="gsc_rsb_std">12</td></tr></table>
+    <tr><td class="gsc_rsb_sc1">h-index</td><td class="gsc_rsb_std">12</td><td class="gsc_rsb_std">9</td></tr>
+    <tr><td class="gsc_rsb_sc1">i10-index</td><td class="gsc_rsb_std">13</td><td class="gsc_rsb_std">8</td></tr></table>
     <table><tr class="gsc_a_tr"><td><a class="gsc_a_at" href="/citations?view_op=view_citation&amp;citation_for_view={author_id}:abc">A Model</a></td>
     <td><a class="gsc_a_ac gs_ibl">{count}</a></td></tr></table></html>'''
 
@@ -43,6 +44,7 @@ class CitationSyncTests(unittest.TestCase):
     def test_realistic_html_metrics_and_empty_zero_citation_anchor(self):
         p = parse_profile(html(), CONFIG)
         self.assertEqual(p['total'], 1234)
+        self.assertEqual((p['hIndex'], p['i10Index']), (12, 13))
         self.assertEqual(p['articles'][0]['count'], 51)
         self.assertEqual(parse_profile(html(count=''), CONFIG)['articles'][0]['count'], 0)
         self.assertEqual(parse_profile(html(count='51*'), CONFIG)['articles'][0]['count'], 51)
@@ -55,7 +57,7 @@ class CitationSyncTests(unittest.TestCase):
 
     def test_updates_exact_match_and_preserves_unmatched_content(self):
         original = copy.deepcopy(self.papers)
-        updated, stats, unmatched = merge_metrics(self.papers, {'total': 900, 'articles': [article('A—Model')]}, CONFIG, NOW)
+        updated, stats, unmatched = merge_metrics(self.papers, profile(article('A—Model')), CONFIG, NOW)
         self.assertEqual(updated[0]['citations']['count'], 51)
         self.assertEqual(updated[0]['summary'], original[0]['summary'])
         self.assertEqual(updated[1], original[1])
@@ -66,21 +68,21 @@ class CitationSyncTests(unittest.TestCase):
 
     def test_stored_id_survives_changed_title_and_counts_can_fall(self):
         self.papers[0]['citations']['scholarId'] = AUTHOR + ':abc'
-        updated, _, _ = merge_metrics(self.papers, {'total': 900, 'articles': [article('Entirely New Title', 0)]}, CONFIG, NOW)
+        updated, _, _ = merge_metrics(self.papers, profile(article('Entirely New Title', 0)), CONFIG, NOW)
         self.assertEqual(updated[0]['citations']['count'], 0)
 
     def test_ambiguous_titles_are_not_guessed(self):
         with self.assertRaises(SyncError):
-            merge_metrics(self.papers, {'total': 900, 'articles': [article(), article(suffix='other')]}, CONFIG, NOW)
+            merge_metrics(self.papers, profile(article(), article(suffix='other')), CONFIG, NOW)
 
     def test_missing_and_invalid_counts_do_not_become_zero(self):
         for count in [None, True, -1, '51']:
             with self.subTest(count=count), self.assertRaises(SyncError):
-                merge_metrics(self.papers, {'total': 900, 'articles': [article(count=count)]}, CONFIG, NOW)
+                merge_metrics(self.papers, profile(article(count=count)), CONFIG, NOW)
 
     def test_explicit_alias_and_duplicate_normalization(self):
         config = {**CONFIG, 'title_aliases': {'p1': ['A New Title']}}
-        updated, _, _ = merge_metrics(self.papers, {'total': 900, 'articles': [article('A New Title')]}, config, NOW)
+        updated, _, _ = merge_metrics(self.papers, profile(article('A New Title')), config, NOW)
         self.assertEqual(updated[0]['citations']['count'], 51)
         config['title_aliases']['p1'] = ['A-Model']
         updated, _, _ = merge_metrics(self.papers, profile(), config, NOW)
@@ -119,15 +121,25 @@ class CitationSyncTests(unittest.TestCase):
             self.assertEqual(json.loads(stats.read_text())['totalCitations'], 900)
             self.assertEqual(json.loads(pub.read_text())[0]['citations']['snapshot'], '2026-10-09')
             self.assertIn('900 Google Scholar citations', homepage.read_text())
+            self.assertIn('h-index 12 · i10-index 13', homepage.read_text())
+            self.assertIn('data-snapshot="2026-10-09"', homepage.read_text())
             self.assertIn('(as of 9 October 2026)', homepage.read_text())
 
     def test_html_fallback_preserves_markup_and_rejects_missing_or_duplicate_fields(self):
-        stats = {'totalCitations': 1234, 'snapshot': '2026-10-13', 'lastSuccessfulSync': '2026-10-13T00:00:00+00:00'}
-        expected = HOMEPAGE.replace('620+', '1,234').replace('as of October 2026', 'as of 13 October 2026')
+        stats = {'totalCitations': 1234, 'hIndex': 10, 'i10Index': 11, 'snapshot': '2026-10-13', 'lastSuccessfulSync': '2026-10-13T00:00:00+00:00'}
+        expected = HOMEPAGE.replace('620+', '1,234').replace('as of October 2026', 'as of 13 October 2026').replace('2026-10-01', '2026-10-13')
         self.assertEqual(html_citation_snapshot(HOMEPAGE, stats), expected)
         for markup in [HOMEPAGE + HOMEPAGE, HOMEPAGE.replace('scholar-citation-total', 'missing')]:
             with self.assertRaises(SyncError):
                 html_citation_snapshot(markup, stats)
+
+    def test_incomplete_indices_cannot_advance_snapshot(self):
+        for label in ['h-index', 'i10-index']:
+            with self.subTest(label=label), self.assertRaises(SyncError):
+                parse_profile(html().replace(label, 'missing'), CONFIG)
+        for value in [None, -1, '11', True]:
+            with self.subTest(value=value), self.assertRaises(SyncError):
+                merge_metrics(self.papers, {**profile(), 'hIndex': value}, CONFIG, NOW)
 
     def test_http_restrictions_stop_without_retry(self):
         with patch('sync_scholar.urlopen', side_effect=HTTPError('https://scholar.google.com/', 429, 'Limited', {}, None)) as request:

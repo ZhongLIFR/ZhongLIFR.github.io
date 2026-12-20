@@ -90,14 +90,18 @@ def parse_profile(html, config):
     if len(names) != 1 or normalized_title(names[0].text()) != normalized_title(config['author_name']):
         raise SyncError('Scholar did not return the expected public author profile; previous data retained.')
     tables = doc.find(id='gsc_rsb_st')
-    total = None
+    fields = {'citations': 'total', 'h-index': 'hIndex', 'i10-index': 'i10Index'}
+    metrics = {}
     if len(tables) == 1:
         for row in tables[0].find(tag='tr'):
             labels = row.find(cls='gsc_rsb_sc1')
             values = row.find(cls='gsc_rsb_std')
-            if labels and labels[0].text().strip().casefold() == 'citations' and values:
-                total = numeric_text(values[0].text())
-    if not is_count(total):
+            if labels and values:
+                key = fields.get(labels[0].text().strip().casefold())
+                if key:
+                    # The first column covers all years, the second only recent years.
+                    metrics[key] = numeric_text(values[0].text())
+    if not all(is_count(metrics.get(key)) for key in fields.values()):
         raise SyncError('Scholar citation metrics were missing or changed format; previous data retained.')
     author_id = config['author_id']
     articles = []
@@ -117,7 +121,7 @@ def parse_profile(html, config):
             articles.append({'title': titles[0].text().strip(), 'citation_id': citation_id, 'count': count})
     if not articles:
         raise SyncError('Scholar article rows were missing or changed format; previous data retained.')
-    return {'total': total, 'articles': articles}
+    return {**metrics, 'articles': articles}
 
 
 def fetch_profile(config):
@@ -145,8 +149,8 @@ def merge_metrics(papers, profile, config, now):
     keep their old counts and dates; a renamed paper can use an explicit alias.
     """
     author_id = config['author_id']
-    if not is_count(profile.get('total')):
-        raise SyncError('Invalid total citation count.')
+    if not all(is_count(profile.get(key)) for key in ('total', 'hIndex', 'i10Index')):
+        raise SyncError('Missing or invalid Scholar metrics.')
     by_id, by_title = {}, {}
     for article in profile['articles']:
         if not isinstance(article, dict):
@@ -190,19 +194,21 @@ def merge_metrics(papers, profile, config, now):
                                   'snapshot': snapshot, 'scholarId': article['citation_id']}
     stats = {'authorId': author_id, 'totalCitations': profile['total'], 'isLowerBound': False,
              'snapshot': snapshot, 'source': 'Google Scholar',
-             'lastSuccessfulSync': now.isoformat(timespec='seconds')}
+             'lastSuccessfulSync': now.isoformat(timespec='seconds'),
+             'hIndex': profile['hIndex'], 'i10Index': profile['i10Index']}
     return updated, stats, sorted(unmatched)
 
 
 def html_citation_snapshot(html, stats):
     """Keep the dated fallback accurate even when JavaScript is unavailable."""
-    if not is_count(stats['totalCitations']):
-        raise SyncError('Invalid HTML citation count.')
+    if not all(is_count(stats.get(key)) for key in ('totalCitations', 'hIndex', 'i10Index')):
+        raise SyncError('Missing or invalid HTML citation metrics.')
     snapshot = date.fromisoformat(stats['snapshot'])
     month = ('January February March April May June July August September October November December'.split())[snapshot.month - 1]
     stamp = f'{snapshot.day} {month} {snapshot.year}' if stats.get('lastSuccessfulSync') else f'{month} {snapshot.year}'
     values = {
         'scholar-citation-total': f"{stats['totalCitations']:,}{'+' if stats.get('isLowerBound') else ''} Google Scholar citations",
+        'scholar-indices': f"h-index {stats['hIndex']} · i10-index {stats['i10Index']}",
         'scholar-citation-date': f'(as of {stamp})',
     }
     for element_id, value in values.items():
@@ -210,7 +216,8 @@ def html_citation_snapshot(html, stats):
         html, matches = re.subn(pattern, lambda match: match[1] + value + match[2], html)
         if matches != 1:
             raise SyncError('HTML citation fields were missing or duplicated; previous data retained.')
-    return html
+    return re.sub(r'(<span id="scholar-citation-date" data-snapshot=")[^"]*(")',
+                  lambda match: match[1] + stats['snapshot'] + match[2], html)
 
 
 def sync(root, fetch=fetch_profile, now=None):

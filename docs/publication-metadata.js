@@ -2,6 +2,11 @@
 // Reconstruct these fields from the public URL, never from a submission target.
 export const isPreprint = paper => paper.status === 'review' || paper.status === 'preprint';
 
+export function statusLabel(paper) {
+  if (paper.status === 'review') return paper.majorRevision ? 'Major revision' : 'Under review';
+  return paper.status === 'published' && paper.forthcoming ? 'Accepted' : '';
+}
+
 export function isPublicPaper(paper) {
   return paper.status === 'published' || (
     isPreprint(paper) && /^https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\/\d{4}\.\d{4,5}(?:v\d+)?(?:\.pdf)?(?:[?#].*)?$/.test(paper.url || '')
@@ -65,10 +70,10 @@ export function citationFor(rawPaper) {
   if (p.status === 'published') {
     fields.push(`  ${journal ? 'journal' : 'booktitle'} = {${p.outlet.replace(/, (20\d\d)$/, '')}}`);
   } else {
-    if (p.status === 'review') fields.push('  note = {Under review}');
     const arxiv = p.url?.match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})(?:v\d+)?/)?.[1];
     if (arxiv) fields.push(`  eprint = {${arxiv}}`, '  archivePrefix = {arXiv}');
   }
+  if (statusLabel(p)) fields.push(`  note = {${statusLabel(p)}}`);
   if (p.url) fields.push(`  url = {${p.url}}`);
   const surname = p.authors.split(' ')[1].replace(/[^a-z]/gi, '').toLowerCase();
   return `@${type}{${surname}${p.year || 'undated'}${p.id},\n${fields.join(',\n')}\n}`;

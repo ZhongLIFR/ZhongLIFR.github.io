@@ -23,17 +23,18 @@
     "citations": {
       "count": 0,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26"
+      "snapshot": "2026-12-18"
     }
   },
   {
     "id": "p22",
     "venue": "Preprint",
     "year": 2026,
-    "status": "review",
+    "status": "preprint",
     "topics": [
       "LLM",
       "Optimization Modeling",
+      "Multi-Agents",
       "Hallucination Repair"
     ],
     "authors": "Jiageng Wu, Chao Shen, Zihan Guo, Junyan Shao, Zongyan Zhang, Jie Song, Zhong Li*, and Mingyang Sun*",
@@ -48,16 +49,16 @@
     "summarySource": "https://arxiv.org/abs/2610.12529",
     "researchArea": "ai4or",
     "citations": {
-      "count": 0,
+      "count": 2,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26"
+      "snapshot": "2026-12-18"
     }
   },
   {
     "id": "p5",
     "venue": "Preprint",
     "year": 2026,
-    "status": "review",
+    "status": "preprint",
     "topics": [
       "LLM",
       "Optimization Modeling",
@@ -84,42 +85,16 @@
     "citations": {
       "count": 0,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:NMlhSUseqAsC"
     },
     "researchArea": "ai4or"
   },
   {
-    "id": "p23",
-    "venue": "Preprint",
-    "year": 2026,
-    "status": "preprint",
-    "topics": [
-      "LLM",
-      "Post-Training"
-    ],
-    "authors": "Zhao Yang, Yuxuan Jiang, Ting-Chih Chen, Lincen Yang, Annie Wong, Chao Gao, Jacob E. Kooi, Zhong Li, Jiayang Shi, Kevin Qiu, Qi Huang, Xinrui Zu, Shiping Yang, Hengyuan Zhang, Ngai Wong, Filip Ilievski, Shujian Yu, Aske Plaat, Zhaochun Ren, Mark Hoogendoorn, and Vincent François-Lavet",
-    "title": "Modularized Reinforcement Learning on LLMs: From MDP Creation to Exploration and Learning",
-    "outlet": "arXiv:2606.21943, 2026",
-    "note": "",
-    "url": "https://arxiv.org/abs/2606.21943",
-    "ranks": [],
-    "code": "",
-    "presentation": "",
-    "summary": "This survey examines design choices in reinforcement learning for language model post-training, from defining the decision process to exploring responses and updating the model. Comparing current practice with classical reinforcement learning highlights alternatives such as value-based methods and off-policy actor-critic training.",
-    "summarySource": "https://arxiv.org/abs/2606.21943",
-    "researchArea": "ai4or",
-    "citations": {
-      "count": 2,
-      "source": "Google Scholar",
-      "snapshot": "2026-11-26"
-    }
-  },
-  {
     "id": "p6",
     "venue": "Preprint",
     "year": 2026,
-    "status": "review",
+    "status": "preprint",
     "topics": [
       "LLM",
       "Optimization Modeling",
@@ -134,9 +109,9 @@
     "url": "https://arxiv.org/abs/2605.11738",
     "ranks": [],
     "citations": {
-      "count": 10,
+      "count": 11,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:-yGd096yOn8C"
     },
     "presentation": "",
@@ -159,16 +134,17 @@
     "url": "https://arxiv.org/abs/2502.17119",
     "ranks": [],
     "citations": {
-      "count": 42,
+      "count": 44,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:AzKEL7Gb_04C"
     },
     "code": "https://github.com/Diffusion-Model-Leiden/awesome-diffusion-models-for-tabular-data",
     "presentation": "",
     "summary": "This survey organizes diffusion and flow-matching methods for tabular data by their tasks, representations, design choices, and evaluation criteria. It covers data synthesis, missing-value imputation, trustworthy generation, and anomaly detection, and discusses challenges involving mixed feature types, dependencies, scalability, privacy, fairness, and domain constraints. An accompanying repository maintains the literature collection.",
     "summarySource": "https://arxiv.org/abs/2502.17119",
-    "researchArea": "data-mining"
+    "researchArea": "data-mining",
+    "majorRevision": true
   },
   {
     "id": "p20",
@@ -187,15 +163,109 @@
     "url": "https://arxiv.org/abs/2406.06417",
     "ranks": [],
     "citations": {
-      "count": 11,
+      "count": 12,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:1tZ8xJnm2c8C"
     },
     "code": "https://github.com/ZhongLIFR/GXAttack",
     "presentation": "",
     "summary": "GXAttack examines whether explanations of graph neural networks remain stable under small changes to graph structure. Its optimization-based attack preserves a model’s prediction while substantially changing the explanatory subgraph. Experiments expose weaknesses in common post-hoc GNN explainers and motivate evaluating explanation robustness alongside predictive performance.",
     "summarySource": "https://arxiv.org/abs/2406.06417",
+    "researchArea": "data-mining"
+  },
+  {
+    "id": "p25",
+    "venue": "ICLR",
+    "year": 2027,
+    "status": "published",
+    "forthcoming": true,
+    "topics": [
+      "MLLM",
+      "Optimization Modeling",
+      "Post-Training"
+    ],
+    "authors": "Zhong Li, Bo Zhou, Lincen Yang, Zhao Yang, Jiayang Shi, Jiageng Wu, Jiaxin Xie, Deren Han, and Zaiwen Wen",
+    "title": "Post-Training Open Multimodal Models for Optimization Modeling from Text and Images",
+    "outlet": "International Conference on Learning Representations (ICLR), 2027",
+    "note": "",
+    "url": "https://openreview.net/forum?id=Hak4lWkqCD",
+    "ranks": [
+      "CCF A"
+    ],
+    "presentation": "",
+    "researchArea": "ai4or",
+    "pdf": "https://openreview.net/pdf?id=Hak4lWkqCD",
+    "summary": "When a diagram supplies constraints missing from the text, an optimization model has to reflect both sources. We train MLLM4OR on 22,107 problems to produce mathematical formulations and solver code. We compare ways to include explanations during fine-tuning and use execution results to construct preference pairs for further training.",
+    "summarySource": "https://openreview.net/forum?id=Hak4lWkqCD"
+  },
+  {
+    "id": "p26",
+    "venue": "ICLR",
+    "year": 2027,
+    "status": "published",
+    "forthcoming": true,
+    "topics": [
+      "LLM",
+      "Optimization Modeling",
+      "Benchmarking",
+      "Robustness"
+    ],
+    "authors": "Zhong Li#, Ruiqi Chen#, Shenkai Zhang#, Wenyu Liu, Xin Huang, Jiaxin Xie, Deren Han, and Zaiwen Wen",
+    "title": "Changes in Problem Presentation Can Break LLM-Based Optimization Modeling",
+    "outlet": "International Conference on Learning Representations (ICLR), 2027",
+    "note": "",
+    "url": "https://openreview.net/forum?id=VQxHuJBjcn",
+    "ranks": [
+      "CCF A"
+    ],
+    "presentation": "",
+    "researchArea": "ai4or",
+    "pdf": "https://openreview.net/pdf?id=VQxHuJBjcn",
+    "summary": "Can a modeling system solve the same problem when a user describes it differently? RobustOpt tests 14 systems on alternative descriptions of the same optimization problems. Separate tasks probe how well each system understands the requirements and whether its code captures the intended variables, objectives, and constraints.",
+    "summarySource": "https://openreview.net/forum?id=VQxHuJBjcn"
+  },
+  {
+    "id": "p27",
+    "venue": "ICLR",
+    "year": 2027,
+    "status": "published",
+    "forthcoming": true,
+    "topics": [
+      "Anomaly Detection"
+    ],
+    "authors": "Yuhang Wang, Laurens Devos, Louis Carpentier, Pablo Ruiz-Morales, Zhong Li*, Tim Claeys, and Mathias Verbeke",
+    "title": "Deployment Performance Estimation for Time-Series Anomaly Detection",
+    "outlet": "International Conference on Learning Representations (ICLR), 2027",
+    "note": "",
+    "url": "https://openreview.net/forum?id=pbqIoeKbnN",
+    "ranks": [
+      "CCF A"
+    ],
+    "presentation": "",
+    "researchArea": "data-mining",
+    "pdf": "https://openreview.net/pdf?id=pbqIoeKbnN",
+    "summary": "How well will an anomaly detector perform on a particular time series before labels are available? TimeDPE learns from past evaluations and uses the new series and its anomaly scores to estimate performance. Across 17 data sources and 10 detectors, it reduced mean absolute error by 40.2% relative to using the historical average.",
+    "summarySource": "https://openreview.net/forum?id=pbqIoeKbnN"
+  },
+  {
+    "id": "p28",
+    "venue": "AAAI",
+    "year": 2027,
+    "status": "published",
+    "forthcoming": true,
+    "topics": [
+      "Anomaly Detection"
+    ],
+    "authors": "Yang Cao, Sikun Yang*, Zhong Li, and Yujiu Yang",
+    "title": "Stochastic Voronoi Ensembles for Anomaly Detection",
+    "outlet": "AAAI Conference on Artificial Intelligence, 2027",
+    "note": "",
+    "url": "",
+    "ranks": [
+      "CCF A"
+    ],
+    "presentation": "",
     "researchArea": "data-mining"
   },
   {
@@ -219,7 +289,7 @@
     "citations": {
       "count": 2,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:NxmKEeNBbOMC"
     },
     "summary": "MM-OptBench tests optimization modeling from text together with tables, graphs, maps, schedules, and other visual inputs. Its 780 solver-verified instances cover six optimization families and three difficulty levels. Each instance includes a mathematical formulation and executable reference solution, allowing evaluation of both information extraction and the correctness of the resulting optimization model.",
@@ -255,7 +325,7 @@
     "citations": {
       "count": 1,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:CNPyR2KL9-0C"
     },
     "summary": "PEARL trains optimization-modeling agents to work through repeated execution and revision. The agent can run Python, invoke mathematical solvers, inspect feasibility and diagnostic feedback, and revise its formulation or code before answering. Tool-integrated reinforcement learning improves verified solving performance over one-shot generation and other evaluated baselines.",
@@ -269,38 +339,6 @@
       }
     ],
     "researchArea": "ai4or"
-  },
-  {
-    "id": "p9",
-    "venue": "NeurIPS",
-    "year": 2026,
-    "status": "published",
-    "topics": [
-      "Generalization"
-    ],
-    "authors": "Lincen Yang, Jiayang Shi, Nan Pu, Daniel Pelt, Matthijs van Leeuwen, Zhong Li*, and Shujian Yu*",
-    "title": "Does Compression Imply Generalization? A Minimum Description Length Perspective",
-    "outlet": "Proceedings of the 40th Conference on Neural Information Processing Systems, 2026",
-    "note": "",
-    "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/151042",
-    "ranks": [
-      "CCF A"
-    ],
-    "presentation": "Poster",
-    "summary": "This work studies neural-network generalization through the minimum description length principle. It proposes prequential regret, computed from the training trajectory, as a compression signal and connects it to parameter description length and PAC-MDL generalization bounds in the nearly interpolating regime. Experiments on CIFAR-10 and CIFAR-100 examine how well this signal tracks generalization error.",
-    "summarySource": "https://neurips.cc/virtual/2026/loc/sydney/poster/151042",
-    "resources": [
-      {
-        "label": "OpenReview",
-        "url": "https://openreview.net/forum?id=dQ36O5uJBs"
-      }
-    ],
-    "researchArea": "data-mining",
-    "citations": {
-      "count": 0,
-      "source": "Google Scholar",
-      "snapshot": "2026-11-26"
-    }
   },
   {
     "id": "p10",
@@ -331,7 +369,39 @@
     "citations": {
       "count": 0,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26"
+      "snapshot": "2026-12-18"
+    }
+  },
+  {
+    "id": "p9",
+    "venue": "NeurIPS",
+    "year": 2026,
+    "status": "published",
+    "topics": [
+      "Generalization"
+    ],
+    "authors": "Lincen Yang, Jiayang Shi, Nan Pu, Daniel Pelt, Matthijs van Leeuwen, Zhong Li*, and Shujian Yu*",
+    "title": "Does Compression Imply Generalization? A Minimum Description Length Perspective",
+    "outlet": "Proceedings of the 40th Conference on Neural Information Processing Systems, 2026",
+    "note": "",
+    "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/151042",
+    "ranks": [
+      "CCF A"
+    ],
+    "presentation": "Poster",
+    "summary": "This work studies neural-network generalization through the minimum description length principle. It proposes prequential regret, computed from the training trajectory, as a compression signal and connects it to parameter description length and PAC-MDL generalization bounds in the nearly interpolating regime. Experiments on CIFAR-10 and CIFAR-100 examine how well this signal tracks generalization error.",
+    "summarySource": "https://neurips.cc/virtual/2026/loc/sydney/poster/151042",
+    "resources": [
+      {
+        "label": "OpenReview",
+        "url": "https://openreview.net/forum?id=dQ36O5uJBs"
+      }
+    ],
+    "researchArea": "data-mining",
+    "citations": {
+      "count": 0,
+      "source": "Google Scholar",
+      "snapshot": "2026-12-18"
     }
   },
   {
@@ -360,7 +430,7 @@
     "citations": {
       "count": 0,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26"
+      "snapshot": "2026-12-18"
     }
   },
   {
@@ -382,9 +452,9 @@
       "CCF A"
     ],
     "citations": {
-      "count": 16,
+      "count": 17,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:c1e4I3QdEKYC"
     },
     "code": "https://github.com/optsuite/MIPLIB-NL",
@@ -423,7 +493,7 @@
     "citations": {
       "count": 3,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:MIg0yeAD4ggC"
     },
     "code": "https://github.com/ylincen/causal-subgroup",
@@ -458,9 +528,9 @@
       "CCF B"
     ],
     "citations": {
-      "count": 97,
+      "count": 102,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:H_jBuBxbQIAC"
     },
     "code": "https://github.com/ZhongLIFR/Logs2Graph",
@@ -499,9 +569,9 @@
       "CCF A"
     ],
     "citations": {
-      "count": 26,
+      "count": 27,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:-6RzNnnwWf8C"
     },
     "code": "https://github.com/ZhongLIFR/TCCM-NIPS",
@@ -539,9 +609,9 @@
       "CCF B"
     ],
     "citations": {
-      "count": 7,
+      "count": 9,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:T_ojBgVMvoEC"
     },
     "code": "https://github.com/ZhongLIFR/AutoGAD2024",
@@ -575,9 +645,9 @@
       "CCF A"
     ],
     "citations": {
-      "count": 16,
+      "count": 17,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:eGYfIraVYiQC"
     },
     "code": "https://github.com/ZhongLIFR/ARMET/",
@@ -610,9 +680,9 @@
       "CCF B"
     ],
     "citations": {
-      "count": 362,
+      "count": 372,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:-DxkuPiZhfEC"
     },
     "presentation": "",
@@ -640,9 +710,9 @@
       "CCF B"
     ],
     "citations": {
-      "count": 58,
+      "count": 60,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:YlPif8NxrbYC"
     },
     "code": "https://github.com/ZhongLIFR/QCAD",
@@ -670,7 +740,7 @@
     "citations": {
       "count": 21,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:X9ykpCP0fEIC"
     },
     "presentation": "",
@@ -682,21 +752,21 @@
   {
     "id": "p18",
     "venue": "Clinical Trials",
-    "year": 2021,
+    "year": 2022,
     "status": "published",
     "topics": [
       "Healthcare"
     ],
     "authors": "Zhong Li, Matteo Quartagno, Stefan Böhringer, and Nan van Geloven",
     "title": "Choosing and Changing the Analysis Scale in Non-Inferiority Trials with a Binary Outcome",
-    "outlet": "Clinical Trials, 2021",
+    "outlet": "Clinical Trials, 19(1), pp. 14–21, 2022",
     "note": "",
     "url": "https://journals.sagepub.com/doi/full/10.1177/17407745211053790",
     "ranks": [],
     "citations": {
       "count": 14,
       "source": "Google Scholar",
-      "snapshot": "2026-11-26",
+      "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:qwy9JoKyICEC"
     },
     "presentation": "",

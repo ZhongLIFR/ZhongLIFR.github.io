@@ -1,8 +1,10 @@
 {
   "authorId": "m5u8VlIAAAAJ",
-  "totalCitations": 690,
+  "totalCitations": 718,
   "isLowerBound": false,
-  "snapshot": "2026-11-26",
+  "snapshot": "2026-12-18",
   "source": "Google Scholar",
-  "lastSuccessfulSync": "2026-10-13T07:18:51+00:00"
+  "lastSuccessfulSync": "2026-10-13T07:18:51+00:00",
+  "hIndex": 11,
+  "i10Index": 11
 }
