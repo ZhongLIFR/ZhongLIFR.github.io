@@ -6,8 +6,8 @@ if (stats) {
   try { storage = localStorage; } catch { /* Read-only counts still work. */ }
   const counter = createGardenCounter({hostname: location.hostname, storage});
   const formatter = new Intl.NumberFormat('en-US');
-  const explanation = 'Shared totals refresh every minute while this page is visible. Visits and completed waterings each count at most once per browser every 30 minutes, using separate timers.';
-  const preview = counter.preview ? 'Preview counters, separate from the live website. ' : '';
+  const explanation = 'Visits and waterings count separately, each at most once per browser every 30 minutes. Totals refresh every minute.';
+  const preview = counter.preview ? 'Preview only. ' : '';
   function display(data) {
     let unavailable = false;
     for (const kind of ['waterers', 'visitors']) {

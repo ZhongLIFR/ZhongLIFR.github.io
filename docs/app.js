@@ -16,11 +16,14 @@ function renderTopicOptions(){
 function formatAuthors(authors){return escape(authors).replace(/Zhong Li/g,'<strong>Zhong Li</strong>').replace(/([#*])/g,'<sup>$1</sup>');}
 function compactMetadata(p){
  const ranks=p.status==='published'?(p.ranks||[]):[];
- const rankTags=ranks.map(rank=>`<span class="rank-tag" data-rank="${escape(rank)}" title="${escape(rank)} · venue ranking">${escape(rank)}</span>`).join('');
+ const rankTags=ranks.map(rank=>`<span class="rank-tag" data-rank="${escape(rank)}">${escape(rank)}</span>`).join('');
  const citation=p.citations;
  const scholarUrl=citation?.scholarId && /^m5u8VlIAAAAJ:[A-Za-z0-9_-]+$/.test(citation.scholarId)?`https://scholar.google.com/citations?view_op=view_citation&user=m5u8VlIAAAAJ&citation_for_view=${encodeURIComponent(citation.scholarId)}`:`https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}`;
- const citationSource=escape(citation?.source || 'Google Scholar');
- const count=Number.isInteger(citation?.count)&&citation.count>=0?`<a class="citation-tag" href="${escape(scholarUrl)}" target="_blank" rel="noopener" title="Google Scholar citations: ${citation.count} · ${citationSource} · ${escape(citation.snapshot)}" aria-label="${citation.count} Google Scholar citations, snapshot ${escape(citation.snapshot)}; find this paper on Google Scholar"><span class="scholar-mark" aria-hidden="true"><img src="assets/icons/google-scholar.png" alt="" width="14" height="14"></span><span>${citation.count}</span></a>`:'';
+ let count='';
+ if(Number.isInteger(citation?.count)&&citation.count>=0){
+  const label=escape(`${citation.count} ${citation.count===1?'citation':'citations'} on ${citation.source || 'Google Scholar'} as of ${citation.snapshot}`);
+  count=`<a class="citation-tag" href="${escape(scholarUrl)}" target="_blank" rel="noopener" title="${label}" aria-label="${label}"><span class="scholar-mark" aria-hidden="true"><img src="assets/icons/google-scholar.png" alt="" width="14" height="14"></span><span>${citation.count}</span></a>`;
+ }
  return rankTags||count?`<div class="paper-metrics">${rankTags}${count}</div>`:'';
 }
 function matchesStatus(paper, status) {
@@ -45,7 +48,7 @@ function render(){
   const recognition=p.status==='published'&&/highly cited/i.test(p.note)?'Highly cited':'';
   const venueLabels=`<span class="venue-badge">${escape(p.venue)}</span>${presentation?`<span class="presentation-badge" data-presentation="${presentation}">${presentation}</span>`:''}${compactMetadata(p)}${recognition?`<span class="award-badge">${recognition}</span>`:''}${label?`<span class="review-badge">${escape(label)}</span>`:''}`;
   const buttons=[p.summary?`<button data-summary="${p.id}" aria-expanded="false" aria-controls="summary-${p.id}">Summary <span>+</span></button>`:'',...resourceLinksFor(p).map(({label,url})=>`<a href="${escape(url)}" target="_blank" rel="noopener">${escape(label)} ↗</a>`),`<button data-cite="${p.id}">BibTeX</button>`].join('');
-  return year+`<article class="paper" data-id="${p.id}" data-status="${p.status}" data-area="${escape(p.researchArea)}"><div class="paper-venue">${venueLabels}</div><div class="paper-content"><h3>${p.url?`<a href="${escape(p.url)}" target="_blank" rel="noopener">${escape(p.title)}</a>`:escape(p.title)}</h3><p class="paper-authors">${formatAuthors(p.authors)}</p>${p.outlet?`<p class="paper-outlet">${escape(p.outlet)}</p>`:''}<div class="paper-topics">${p.topics.map(t=>`<button class="topic-tag" data-topic="${escape(t)}" aria-label="Filter by ${escape(topicGroup(t))}">${escape(t)}</button>`).join('')}</div><div class="paper-links">${buttons}</div>${p.summary?`<div class="paper-summary" id="summary-${p.id}" hidden><p>${escape(p.summary)}</p><a href="${escape(p.summarySource || p.url)}" target="_blank" rel="noopener">Read the original abstract ↗</a></div>`:''}</div></article>`;
+  return year+`<article class="paper" data-id="${p.id}" data-status="${p.status}" data-area="${escape(p.researchArea)}"><div class="paper-venue">${venueLabels}</div><div class="paper-content"><h3>${p.url?`<a href="${escape(p.url)}" target="_blank" rel="noopener">${escape(p.title)}</a>`:escape(p.title)}</h3><p class="paper-authors">${formatAuthors(p.authors)}</p>${p.outlet?`<p class="paper-outlet">${escape(p.outlet)}</p>`:''}<div class="paper-topics">${p.topics.map(t=>`<button class="topic-tag" data-topic="${escape(t)}" aria-label="Filter by ${escape(topicGroup(t))}">${escape(t)}</button>`).join('')}</div><div class="paper-links">${buttons}</div>${p.summary?`<div class="paper-summary" id="summary-${p.id}" hidden><p>${escape(p.summary)}</p><a href="${escape(p.summarySource || p.url)}" target="_blank" rel="noopener">Read abstract ↗</a></div>`:''}</div></article>`;
  }).join('')||'<div class="empty-results"><p>No papers match these filters.</p><button id="reset-filters">Reset filters</button></div>';
 }
 function topicFilter(topic){state.topic=topicGroup(topic);state.collection='all';render();}

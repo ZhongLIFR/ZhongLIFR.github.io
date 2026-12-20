@@ -17,7 +17,7 @@
     "ranks": [],
     "code": "https://github.com/ZhongLIFR/FlowCAD",
     "presentation": "",
-    "summary": "Flow-CAD models how tabular measurements vary with their context using a single conditional flow. It scores deviations with normalized residuals and identifies the features that contribute to an anomaly. The study analyzes the stability of the score and evaluates the approach on 20 datasets.",
+    "summary": "Flow-CAD uses a single conditional flow to model how measurements in a table vary with context. It scores anomalies using normalized residuals and identifies which features contribute to each score. We analyze the stability of the scores and test Flow-CAD on 20 datasets.",
     "summarySource": "https://arxiv.org/abs/2611.16184",
     "researchArea": "data-mining",
     "citations": {
@@ -45,7 +45,7 @@
     "ranks": [],
     "code": "",
     "presentation": "",
-    "summary": "OPT-Kraken checks whether a generated optimization model reflects the original requirements and whether its code and data agree with that model. It uses the evidence to decide what to repair and to limit edits so that correct parts of the formulation and code are preserved. The framework requires no additional training.",
+    "summary": "OPT-Kraken checks a formulation and its solver code against the original problem requirements and data. It uses the discrepancies it finds to target repairs and preserve the parts that are already correct, without additional training.",
     "summarySource": "https://arxiv.org/abs/2610.12529",
     "researchArea": "ai4or",
     "citations": {
@@ -73,7 +73,7 @@
     "url": "https://arxiv.org/abs/2609.38884",
     "ranks": [],
     "presentation": "",
-    "summary": "Correct optimization results do not necessarily imply efficient models. This work introduces OptTips, a collection of 50 expert modeling techniques, and EfficientOpt, a benchmark of 561 tasks with paired conventional and expert implementations. Evaluating 11 LLMs reveals substantial gaps in model construction and solving costs, motivating evaluation of computational efficiency alongside correctness.",
+    "summary": "Two formulations can give the same answer but differ greatly in computational cost. We collected 50 expert modeling techniques in OptTips and paired conventional and expert implementations for 561 tasks in EfficientOpt. Tests with 11 LLMs revealed large differences in the cost of building and solving the models.",
     "summarySource": "https://arxiv.org/abs/2609.38884",
     "code": "https://github.com/ZhongLIFR/EfficientOpt",
     "resources": [
@@ -115,7 +115,7 @@
       "scholarId": "m5u8VlIAAAAJ:-yGd096yOn8C"
     },
     "presentation": "",
-    "summary": "OptArgus checks whether a problem description, mathematical formulation, and solver implementation express the same optimization problem. Specialist agents audit objectives, variables, constraints, and code, then consolidate their evidence. A benchmark of clean, deliberately corrupted, and naturally generated artifacts evaluates detection and error localization beyond simply matching the reference objective value.",
+    "summary": "OptArgus uses specialized agents to compare a problem description with its mathematical formulation and solver code. The agents check variables, objectives, and constraints, then combine their findings to pinpoint errors. We test OptArgus on correct examples, deliberately altered examples, and model outputs.",
     "summarySource": "https://arxiv.org/abs/2605.11738",
     "researchArea": "ai4or"
   },
@@ -141,7 +141,7 @@
     },
     "code": "https://github.com/Diffusion-Model-Leiden/awesome-diffusion-models-for-tabular-data",
     "presentation": "",
-    "summary": "This survey organizes diffusion and flow-matching methods for tabular data by their tasks, representations, design choices, and evaluation criteria. It covers data synthesis, missing-value imputation, trustworthy generation, and anomaly detection, and discusses challenges involving mixed feature types, dependencies, scalability, privacy, fairness, and domain constraints. An accompanying repository maintains the literature collection.",
+    "summary": "This survey covers diffusion and flow-matching methods for tabular data generation, missing-value imputation, and anomaly detection. We compare data representations, model designs, and evaluation methods, with particular attention to mixed feature types, dependencies, scalability, privacy, fairness, and domain constraints.",
     "summarySource": "https://arxiv.org/abs/2502.17119",
     "researchArea": "data-mining",
     "majorRevision": true
@@ -170,7 +170,7 @@
     },
     "code": "https://github.com/ZhongLIFR/GXAttack",
     "presentation": "",
-    "summary": "GXAttack examines whether explanations of graph neural networks remain stable under small changes to graph structure. Its optimization-based attack preserves a model’s prediction while substantially changing the explanatory subgraph. Experiments expose weaknesses in common post-hoc GNN explainers and motivate evaluating explanation robustness alongside predictive performance.",
+    "summary": "How stable is a graph neural network’s explanation when its prediction stays the same? GXAttack makes small changes to a graph that preserve the prediction but can substantially alter the subgraph a post-hoc explainer identifies as important.",
     "summarySource": "https://arxiv.org/abs/2406.06417",
     "researchArea": "data-mining"
   },
@@ -196,7 +196,7 @@
     "presentation": "",
     "researchArea": "ai4or",
     "pdf": "https://openreview.net/pdf?id=Hak4lWkqCD",
-    "summary": "When a diagram supplies constraints missing from the text, an optimization model has to reflect both sources. We train MLLM4OR on 22,107 problems to produce mathematical formulations and solver code. We compare ways to include explanations during fine-tuning and use execution results to construct preference pairs for further training.",
+    "summary": "MLLM4OR combines text and images to generate mathematical formulations and solver code. We built a corpus of 22,107 solver-verified problems and used its training split to compare fine-tuning with and without explanations. For preference training, we paired verified answers with model outputs that misrepresented the problem or failed to run.",
     "summarySource": "https://openreview.net/forum?id=Hak4lWkqCD"
   },
   {
@@ -222,7 +222,7 @@
     "presentation": "",
     "researchArea": "ai4or",
     "pdf": "https://openreview.net/pdf?id=VQxHuJBjcn",
-    "summary": "Can a modeling system solve the same problem when a user describes it differently? RobustOpt tests 14 systems on alternative descriptions of the same optimization problems. Separate tasks probe how well each system understands the requirements and whether its code captures the intended variables, objectives, and constraints.",
+    "summary": "Can a system still formulate an optimization problem correctly when a user describes it differently? RobustOpt tests 14 systems on equivalent problem descriptions. It measures how well they understand the requirements and whether their code captures the intended variables, objectives, and constraints.",
     "summarySource": "https://openreview.net/forum?id=VQxHuJBjcn"
   },
   {
@@ -245,7 +245,7 @@
     "presentation": "",
     "researchArea": "data-mining",
     "pdf": "https://openreview.net/pdf?id=pbqIoeKbnN",
-    "summary": "How well will an anomaly detector perform on a particular time series before labels are available? TimeDPE learns from past evaluations and uses the new series and its anomaly scores to estimate performance. Across 17 data sources and 10 detectors, it reduced mean absolute error by 40.2% relative to using the historical average.",
+    "summary": "TimeDPE estimates how well an anomaly detector performs before labels are available. It learns from past evaluations and makes predictions from a new time series and the detector’s anomaly scores. Across 17 data sources and 10 detectors, it reduced mean absolute error by 40.2% compared with using the historical average.",
     "summarySource": "https://openreview.net/forum?id=pbqIoeKbnN"
   },
   {
@@ -292,7 +292,7 @@
       "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:NxmKEeNBbOMC"
     },
-    "summary": "MM-OptBench tests optimization modeling from text together with tables, graphs, maps, schedules, and other visual inputs. Its 780 solver-verified instances cover six optimization families and three difficulty levels. Each instance includes a mathematical formulation and executable reference solution, allowing evaluation of both information extraction and the correctness of the resulting optimization model.",
+    "summary": "MM-OptBench tests whether models can combine text with tables, graphs, maps, and schedules to formulate optimization problems. Its 780 solver-verified instances span six problem families and three difficulty levels. Reference formulations and executable solutions help distinguish errors in reading the inputs from errors in modeling the problem.",
     "presentation": "Poster",
     "summarySource": "https://arxiv.org/abs/2605.12154",
     "code": "https://github.com/ZhongLIFR/MM-OptBench",
@@ -328,7 +328,7 @@
       "snapshot": "2026-12-18",
       "scholarId": "m5u8VlIAAAAJ:CNPyR2KL9-0C"
     },
-    "summary": "PEARL trains optimization-modeling agents to work through repeated execution and revision. The agent can run Python, invoke mathematical solvers, inspect feasibility and diagnostic feedback, and revise its formulation or code before answering. Tool-integrated reinforcement learning improves verified solving performance over one-shot generation and other evaluated baselines.",
+    "summary": "PEARL uses reinforcement learning to teach agents to revise optimization models and code. Agents can run Python, call a solver, and use its feedback to diagnose and correct errors. In our experiments, this approach solved more problems correctly than generating a solution in one pass.",
     "presentation": "Poster",
     "summarySource": "https://arxiv.org/abs/2607.18256",
     "code": "https://github.com/AuroraLHL/PEARL",
@@ -357,7 +357,7 @@
       "CCF A"
     ],
     "presentation": "Spotlight",
-    "summary": "Subgroup discovery must balance how strongly a group differs from the overall population against how many examples it contains. This work characterizes optimal subgroups under arbitrary support constraints using homogeneous partitions of the feature space. A practical partition-learning and greedy-selection procedure is evaluated across 19 datasets and can also improve subgroups found by existing methods.",
+    "summary": "A subgroup can differ sharply from the overall population yet contain very few examples. We characterize optimal subgroups for any minimum group size using homogeneous partitions of the feature space. On 19 datasets, we test a greedy selection method that can also improve subgroups found by existing methods.",
     "summarySource": "https://neurips.cc/virtual/2026/loc/sydney/poster/149258",
     "resources": [
       {
@@ -389,7 +389,7 @@
       "CCF A"
     ],
     "presentation": "Poster",
-    "summary": "This work studies neural-network generalization through the minimum description length principle. It proposes prequential regret, computed from the training trajectory, as a compression signal and connects it to parameter description length and PAC-MDL generalization bounds in the nearly interpolating regime. Experiments on CIFAR-10 and CIFAR-100 examine how well this signal tracks generalization error.",
+    "summary": "Does compression during training predict how well a neural network will generalize? We use prequential regret to measure compression and relate it to parameter description length and PAC-MDL bounds when training error is near zero. Experiments on CIFAR-10 and CIFAR-100 test how closely this measure tracks generalization error.",
     "summarySource": "https://neurips.cc/virtual/2026/loc/sydney/poster/151042",
     "resources": [
       {
@@ -424,7 +424,7 @@
     ],
     "code": "https://github.com/EFMCT/EFMCT",
     "presentation": "",
-    "summary": "The authors use flow matching to reconstruct CT images from sparse views. Their efficient variant reuses estimated velocities across nearby steps, reducing neural network evaluations while maintaining measurement consistency. Experiments compare reconstruction quality and computational cost with diffusion-based methods.",
+    "summary": "We use flow matching to reconstruct CT images from a small number of views. Reusing velocity estimates across nearby steps reduces the number of neural network evaluations while keeping the reconstruction consistent with the measurements. We compare image quality and computational cost with diffusion-based methods.",
     "summarySource": "https://papers.miccai.org/miccai-2026/0340-Paper3850.html",
     "researchArea": "data-mining",
     "citations": {
@@ -458,7 +458,7 @@
       "scholarId": "m5u8VlIAAAAJ:c1e4I3QdEKYC"
     },
     "code": "https://github.com/optsuite/MIPLIB-NL",
-    "summary": "MIPLIB-NL brings industrial-scale optimization into language-model evaluation. A structure-aware reverse-construction process produces 223 natural-language reconstructions of real mixed-integer linear programs from MIPLIB 2017. Expert review and reconstruction checks preserve their mathematical content, revealing modeling failures that are difficult to detect with smaller or synthetic benchmarks.",
+    "summary": "MIPLIB-NL contains natural-language descriptions of 223 mixed-integer linear programs from MIPLIB 2017. We derived each description from the structure of the original model and checked it through expert review and reconstruction tests. These industrial problems expose modeling errors that can be hard to spot on smaller or synthetic benchmarks.",
     "presentation": "Poster",
     "summarySource": "https://proceedings.mlr.press/v306/li26dz.html",
     "resources": [
@@ -498,7 +498,7 @@
     },
     "code": "https://github.com/ylincen/causal-subgroup",
     "presentation": "Oral",
-    "summary": "This work studies subgroups with the largest treatment effects using a partition-based structural causal model. Under its assumptions, finding the optimal subgroup reduces to recovering the underlying partitions through ordinary supervised learning. A CART-based implementation is evaluated on synthetic and semi-synthetic data, avoiding the specialized causal heuristics used by many existing methods.",
+    "summary": "Under the assumptions of our structural causal model, a supervised learning algorithm can recover the partitions needed to find the subgroup with the largest treatment effect. We test this approach with CART on synthetic and semi-synthetic data.",
     "summarySource": "https://arxiv.org/abs/2511.20189",
     "resources": [
       {
@@ -535,7 +535,7 @@
     },
     "code": "https://github.com/ZhongLIFR/Logs2Graph",
     "presentation": "",
-    "summary": "Logs2Graphs converts event logs into attributed, directed, weighted graphs to capture relationships beyond event counts or sequences. A one-class graph neural network learns representations for detecting anomalous log groups. For each detected anomaly, the method also identifies influential nodes as an explanation, providing clues for subsequent root-cause analysis.",
+    "summary": "Logs2Graphs represents each group of log events as a directed, weighted graph with attributes. A one-class graph neural network flags anomalous groups and identifies the nodes that contributed most to each decision. These nodes help trace an anomaly back to the events involved.",
     "summarySource": "https://link.springer.com/article/10.1007/s10618-026-01235-6",
     "resources": [
       {
@@ -576,7 +576,7 @@
     },
     "code": "https://github.com/ZhongLIFR/TCCM-NIPS",
     "presentation": "Poster",
-    "summary": "Time-Conditioned Contraction Matching (TCCM) adapts flow matching for semi-supervised anomaly detection in tabular data. It learns contraction toward a fixed target and scores anomalies with a single forward pass, avoiding iterative ODE solving. Feature-level contributions support explanations, while a Lipschitz-continuity analysis establishes robustness of the score to small input perturbations.",
+    "summary": "Time-Conditioned Contraction Matching (TCCM) adapts flow matching to semi-supervised anomaly detection in tabular data. It learns to move observations toward a fixed target, scores anomalies in a single forward pass, and shows how each feature contributes. We use Lipschitz continuity to bound how much small input changes can affect the score.",
     "summarySource": "https://arxiv.org/abs/2510.18328",
     "resources": [
       {
@@ -616,7 +616,7 @@
     },
     "code": "https://github.com/ZhongLIFR/AutoGAD2024",
     "presentation": "",
-    "summary": "AutoGAD addresses hidden label leakage when selecting self-supervised strategies and hyperparameters for supposedly unsupervised graph anomaly detection. It uses an internal evaluation criterion to select configurations without ground-truth anomaly labels. Experiments with ten graph anomaly detectors assess both the impact of label-guided selection and the effectiveness of the proposed alternative.",
+    "summary": "Using anomaly labels to choose a self-supervised learning strategy or tune hyperparameters can bias the evaluation of an unsupervised detector. AutoGAD selects both using an internal criterion that requires no anomaly labels. We compare the two approaches across ten graph anomaly detectors.",
     "summarySource": "https://link.springer.com/article/10.1007/s10618-025-01115-5",
     "pdf": "https://link.springer.com/content/pdf/10.1007/s10618-025-01115-5.pdf",
     "researchArea": "data-mining",
@@ -652,7 +652,7 @@
     },
     "code": "https://github.com/ZhongLIFR/ARMET/",
     "presentation": "",
-    "summary": "ARMET detects anomalous graphs in an unlabeled target domain using normal graphs from a related source domain. It combines graph representation learning, adversarial domain alignment, one-class classification, and pseudo-label-based class alignment. The approach reduces reliance on clean target-domain training data and is evaluated on seven benchmark datasets.",
+    "summary": "ARMET uses normal graphs from one domain to detect anomalous graphs in a related domain where labels are unavailable. It aligns graph representations across domains through adversarial training and uses pseudo-labels to align classes. We evaluate the resulting one-class classifier on seven benchmark datasets.",
     "summarySource": "https://ieeexplore.ieee.org/document/10684507",
     "resources": [
       {
@@ -686,7 +686,7 @@
       "scholarId": "m5u8VlIAAAAJ:-DxkuPiZhfEC"
     },
     "presentation": "",
-    "summary": "This survey reviews methods that explain anomaly detections and organizes them through a structured taxonomy. It distinguishes explanations of detection models from explanations of anomalous data and discusses how different techniques serve different needs. The resulting overview helps researchers and practitioners identify suitable methods for making anomaly analysis more interpretable.",
+    "summary": "What makes an observation unusual, and why did a detector flag it? We organize explainable anomaly detection methods around these two questions and discuss when to explain the data, the detector, or both.",
     "summarySource": "https://arxiv.org/abs/2210.06959",
     "pdf": "https://arxiv.org/pdf/2210.06959",
     "researchArea": "data-mining"
@@ -717,7 +717,7 @@
     },
     "code": "https://github.com/ZhongLIFR/QCAD",
     "presentation": "",
-    "summary": "QCAD detects unusual behavior relative to an object’s context rather than treating all features alike. It uses quantile regression forests to model dependencies between contextual and behavioral features, producing interpretable anomaly scores. Experiments on synthetic and real-world tabular datasets evaluate detection accuracy together with the usefulness of the resulting explanations.",
+    "summary": "QCAD uses quantile regression forests to estimate how each behavioral feature varies with context. It scores deviations from expected behavior and shows which features contribute to the anomaly. We test its accuracy and explanations on synthetic and real-world tabular data.",
     "summarySource": "https://link.springer.com/article/10.1007/s10618-023-00967-z",
     "pdf": "https://link.springer.com/content/pdf/10.1007/s10618-023-00967-z.pdf",
     "researchArea": "data-mining"
@@ -744,7 +744,7 @@
       "scholarId": "m5u8VlIAAAAJ:X9ykpCP0fEIC"
     },
     "presentation": "",
-    "summary": "Event logs from complex industrial systems can contain thousands of event types, many of which are irrelevant to a particular subsystem. This work develops feature selection for log-based fault detection and prediction. By focusing on the relevant event-derived features, it aims to improve detection effectiveness while reducing the cost of analyzing large log representations.",
+    "summary": "Industrial systems can log thousands of event types, only some of which help predict faults in a given subsystem. We select features from the relevant events to reduce the volume of data needed for fault detection and prediction.",
     "summarySource": "https://arxiv.org/abs/2208.09440",
     "pdf": "https://kdd.org/exploration_files/p96-AI4Manufacturing_paper2.pdf",
     "researchArea": "data-mining"
@@ -770,7 +770,7 @@
       "scholarId": "m5u8VlIAAAAJ:qwy9JoKyICEC"
     },
     "presentation": "",
-    "summary": "This study compares risk-difference, risk-ratio, and odds-ratio scales in non-inferiority trials with binary outcomes. It examines how the choice of scale affects sample size, then uses simulations and the INES trial to study changes made after trial design. Mapping margins using observed control outcomes can distort type I error rates.",
+    "summary": "We compare how the choice of risk difference, risk ratio, or odds ratio affects sample size in non-inferiority trials with binary outcomes. We use simulations and the INES trial to examine what happens when researchers switch scales after designing a trial. Converting the margin using observed control outcomes can distort the type I error rate.",
     "summarySource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8847766/",
     "pdf": "https://discovery.ucl.ac.uk/id/eprint/10135781/1/NI_Sample_Size_Calculation_210715_2.pdf",
     "resources": [
